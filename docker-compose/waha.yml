@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: waha
+    ports:
+      - "3001:3000"
+      - "3002:3002"
+    environment:
+      - WAHA_DASHBOARD_USERNAME=admin
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_PASSWORD}
+      - WAHA_API_KEY=${WAHA_API_KEY}
+      - WHATSAPP_DEFAULT_ENGINE=GOWS
+      - WAHA_PUBLIC_URL=http://SEU_IP:3001
+      - WAHA_GOWS_SOCKET=/tmp/gows.sock
+      - WAHA_ZIPPER=ZIPUNZIP
+      - REDIS_URL=redis://:${REDIS_PASSWORD}@chatwoot-redis:6379
+    volumes:
+      - waha_data:/var/lib/wa-ha
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  waha_data:
